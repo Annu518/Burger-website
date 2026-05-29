@@ -1,0 +1,261 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    background: black;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* HERO */
+.hero {
+    height: 200vh;
+}
+
+/* CANVAS */
+canvas {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 1;
+    transition: opacity 0.5s ease, filter 0.5s ease;
+}
+
+/* TOP BAR */
+.top-bar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 15px 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    z-index: 10;
+}
+
+/* CONTACT */
+.contact {
+    color: white;
+    font-size: 14px;
+    background: rgba(0,0,0,0.5);
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+/* MENU */
+.menu {
+    position: relative;
+}
+
+.hamburger {
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+    background: rgba(0,0,0,0.5);
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+/* DROPDOWN */
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 45px;
+    left: 0;
+
+    background: white;
+    color: black;
+    border-radius: 8px;
+    min-width: 180px;
+}
+
+.dropdown div {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.dropdown div:hover {
+    background: #eee;
+}
+
+.dropdown.show {
+    display: block;
+}
+
+/* STORY SECTION */
+.story-section {
+    position: relative;
+    height: 40vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background: black;
+    z-index: 5;
+}
+
+/* STORY CONTENT */
+.story-content {
+    max-width: 700px;
+    color: white;
+    padding: 20px;
+}
+
+/* TITLE */
+.story-title {
+    font-size: 3rem;
+    margin-bottom: 20px;
+
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+/* TEXT */
+.story-text {
+    font-size: 1.2rem;
+    line-height: 1.6;
+
+    opacity: 0;
+    transform: translateY(50px);
+}
+/* ================= CARD SECTION ================= */
+.card-section {
+    background: black;
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+}
+
+/* HEADING */
+.card-heading {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+
+/* ================= FLIP CARD ================= */
+.flip-card {
+    width: 260px;
+    height: 320px;
+    margin: auto;
+    perspective: 1000px;
+}
+
+/* INNER WRAPPER */
+.flip-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+
+    transform-style: preserve-3d;
+    transition: transform 0.8s ease;
+}
+
+/* HOVER EFFECT */
+.flip-card:hover .flip-inner {
+    transform: rotateY(180deg);
+}
+
+/* FRONT + BACK COMMON */
+.flip-front,
+.flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    backface-visibility: hidden;
+    border-radius: 12px;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* FRONT IMAGE */
+.flip-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* BACK SIDE */
+.flip-back {
+    background: #111;
+    color: white;
+    transform: rotateY(180deg);
+    padding: 20px;
+    font-size: 20px;
+}
+/* ================= CARD LAYOUT ================= */
+.cards-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+.contact-section {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 120px 20px;
+}
+
+.contact-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.contact-info {
+    margin: 20px 0;
+    line-height: 2;
+    font-size: 1.1rem;
+}
+
+.contact-btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+    background: #ffcc00;
+    color: black;
+    font-weight: bold;
+}
+/* BURGER HOVER AREA */
+.burger-hover-area {
+    margin-top: 40px;
+    height: 200px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+/* BURGER IMAGE */
+.burger-img {
+    width: 300px;
+    transition: transform 0.2s ease-out;
+    will-change: transform;
+}
+/* FLOATING ANIMATION ON WRAPPER */
+@keyframes floatBurger {
+    0%   { transform: translateY(0px) scale(1); }
+    50%  { transform: translateY(-10px) scale(1.03); }
+    100% { transform: translateY(0px) scale(1); }
+}
+
+.burger-wrapper {
+    animation: floatBurger 3s ease-in-out infinite;
+}
